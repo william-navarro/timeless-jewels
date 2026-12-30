@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Timeless Jewels</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 29 16 16 30 3 16z' fill='%23f0a94b'/%3E%3Cpath d='M16 8 23 16 16 24 9 16z' fill='%23171a22'/%3E%3C/svg%3E">
+<style>/*CSS*/</style></head><body>
+<canvas></canvas>
+<section id="painel"><header><div class="topo"><h1>Timeless Jewels</h1><button class="troca" data-a="salvar">Save</button></div>
+<div class="joias"></div>
+<div class="abas"><button data-m="tem">I have a jewel</button><button data-m="busca">Find a jewel</button><button data-m="salvas">Saved</button></div></header>
+<main></main>
+<footer><label>League <select id="liga"></select></label><button data-a="sobre">About</button></footer></section>
+<div id="cantos"><div class="jogos" role="group" aria-label="Game"><button data-jogo="1">POE 1</button><button data-jogo="2">POE 2</button></div><button data-a="achar" title="Ctrl+F">Find a node <kbd>Ctrl F</kbd></button><button id="geral">Whole tree</button></div>
+<search id="achar" hidden><div><input class="busca" id="txno" autocomplete="off" aria-label="Find a node by name" placeholder="Node name…"><span id="cont" role="status"></span><button data-a="fechaachar" aria-label="Close search">✕</button></div><div id="lno"></div></search><div id="dica"></div><div id="aviso" role="status"></div>
+<dialog><h2>About</h2><p>Shows what the passives around a timeless jewel become, in Path of Exile 1 (tree 3.30) and Path of Exile 2 (tree 1.0). The conqueror only changes the keystone.</p><p>Not included: desecrated modifiers (PoE 2) and Reclaimed Malevolence, the jewel that changes ascendancy passives (PoE 1).</p><p>Unofficial fan tool, not affiliated with Grinding Gear Games. Game names and texts belong to GGG. Tree data: Grinding Gear Games and Path of Building Community. Effect data: Timeless Atlas by Ehco, timeless-jewels by Vilsol and Path of Building Community. Formula: published by FrZRyZe and the community. Abyss jewel paths: Parazeya (poeqol.com).</p><details><summary>Licenses</summary><pre><!--LIC--></pre></details><p></p><button class="troca" data-a="fecha">Close</button></dialog>
+<dialog id="dsalva"><form method="dialog"><h2 id="dtit">Save this view</h2><label for="nome">Name</label><input class="busca" id="nome" maxlength="60" autocomplete="off" placeholder="My Monk, crit jewel…"><p id="dmsg"></p><div class="acoes"><button type="button" class="troca" data-a="cancela">Cancel</button><button class="troca forte" id="dok">Save</button></div></form></dialog>
+<script id="motor">/*MOTOR*/</script><script id="d1" type="application/json">/*DADOS1*/</script><script id="i1" type="application/json">/*ICONES1*/</script><script id="d2" type="application/json">/*DADOS2*/</script><script id="i2" type="application/json">/*ICONES2*/</script><script id="busca" type="text/plain">/*BUSCA*/</script>
+<script>/*APP*/</script></body></html>
