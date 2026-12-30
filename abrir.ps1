@@ -5,6 +5,10 @@ param(
   [string]$Titulo = 'Timeless Jewels',
   [string]$Dados = ''   # so para teste: outra pasta de perfil do Chrome
 )
+# instalado: usa o programa de verdade
+$exe = "$env:LOCALAPPDATA\Programs\Timeless Jewels\Timeless Jewels.exe"
+if (-not $Dados -and (Test-Path $exe)) { Start-Process $exe; return }
+
 $pasta = if ($Dados) { $Dados } else { "$env:LOCALAPPDATA\Google\Chrome\User Data" }
 $url = ([Uri]$Pagina).AbsoluteUri
 

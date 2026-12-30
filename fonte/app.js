@@ -235,14 +235,28 @@ function abreSalva(nome) {
 }
 function mostraSalvas() {
   const l = leSalvas();
-  if (!l.length) { $('main').innerHTML = '<div class="vazio"><b>Nothing saved yet</b>Set up a jewel or a search and click Save at the top.</div>'; return; }
-  $('main').innerHTML = `<input class="busca" id="fsal" autocomplete="off" aria-label="Search saved" placeholder="Search saved…" value="${esc(S.fsal)}"><div id="lsal" style="margin-top:10px"></div>`; listaSalvas(l);
+  const listas = `<div class="rot"><span>Move the list to another computer or browser</span></div><div class="chips">${l.length ? '<button class="chip" data-a="copialista">Copy list</button>' : ''}<button class="chip" data-a="colalista">Paste list</button></div>`;
+  if (!l.length) { $('main').innerHTML = '<div class="vazio"><b>Nothing saved yet</b>Set up a jewel or a search and click Save at the top.</div>' + listas; return; }
+  $('main').innerHTML = `<input class="busca" id="fsal" autocomplete="off" aria-label="Search saved" placeholder="Search saved…" value="${esc(S.fsal)}"><div id="lsal" style="margin-top:10px"></div>${listas}`; listaSalvas(l);
 }
 function listaSalvas(l = leSalvas()) {
   const w = S.fsal.toLowerCase().split(/\s+/).filter(Boolean);
   $('#lsal').innerHTML = l.map(x => [x, resumo(x)]).filter(([x, r]) => w.every(p => (x.nome + ' ' + r.titulo + ' ' + r.linhas.join(' ')).toLowerCase().includes(p))).map(([x, r]) => `<div class="linha salva ${x.nome === S.nome ? 'on' : ''}" data-g="${esc(x.nome)}" tabindex="0" role="button">
     <i style="background-image:url(${r.G.I.img.j});background-size:${r.G.fams.length * 100}% 100%;background-position:${lugar(r.G.fams.indexOf(r.fam), r.G.fams.length)}"></i><span><strong>${esc(x.nome)}</strong>${esc(r.titulo)}${r.linhas.map(t => '<br>' + esc(t)).join('')}</span>
     <button data-ren="${esc(x.nome)}" title="Rename" aria-label="Rename ${esc(x.nome)}">✎</button><button data-del="${esc(x.nome)}" title="Delete" aria-label="Delete ${esc(x.nome)}">✕</button></div>`).join('') || '<div class="vazio">No saved item with these words.</div>';
+}
+// the whole list as text, to take it to another computer or browser
+const MARCA = 'Timeless Jewels saved list\n', naoLista = () => avisa('Use Copy list in the other window first.');
+const copiaLista = () => navigator.clipboard.writeText(MARCA + JSON.stringify(leSalvas())).then(() => avisa('List copied. Now use Paste list in the other window.'), () => avisa('The browser did not let me copy.'));
+function colaLista(t) {
+  t = t.replace(/\r/g, ''); if (!t.startsWith(MARCA)) return false; let n; try { n = JSON.parse(t.slice(MARCA.length)); } catch { return false; } if (!Array.isArray(n)) return false;
+  const l = leSalvas(); let c = 0;
+  for (const x of n.slice(0, 1000)) {
+    if (!x || typeof x.nome !== 'string' || !x.nome.trim() || typeof x.e !== 'string' || !entende(x.e)) continue; const p = (Array.isArray(x.p) ? x.p : []).filter(Number.isInteger);
+    let nome = x.nome.trim().slice(0, 60); const ja = l.find(o => igual(o.nome, nome)); if (ja && ja.e === x.e) continue; // already here
+    for (let i = 2; l.some(o => igual(o.nome, nome)); i++) nome = `${x.nome.trim().slice(0, 54)} (${i})`; l.push({ nome, e: x.e, p }); c++;
+  }
+  if (gravaSalvas(l)) avisa(c ? `Added ${c} to the saved list.` : 'Everything in that list was already here.'); if (S.modo !== 'salvas') S.antes = S.modo; S.modo = 'salvas'; pinta(); return true;
 }
 // item text copied in the game with Ctrl+C
 function cola(t) {
@@ -284,6 +298,10 @@ document.addEventListener('click', ev => {
   else if (d.a === 'volta') { for (const i of ALVO) S.pula.delete(i); salva(); muda(); }
   else if (d.a === 'geral') { S.soq = null; muda(); foca(null); }
   else if (d.a === 'cola') (navigator.clipboard?.readText ? navigator.clipboard.readText() : Promise.reject()).then(t => cola(t) || naoColou(), naoColou);
+  else if (d.a === 'copialista') copiaLista();
+  else if (d.a === 'colalista') (navigator.clipboard?.readText ? navigator.clipboard.readText() : Promise.reject()).then(t => colaLista(t) || naoLista(), naoLista);
+  else if (d.a === 'atualiza') { b.disabled = true; casa.postMessage('update'); }
+  else if (d.a === 'depois') $('#nova').hidden = true;
   else if (d.a === 'sobre') $('dialog').showModal();
   else if (d.a === 'fecha') $('dialog').close();
 });
@@ -301,7 +319,7 @@ document.addEventListener('input', ev => {
 });
 $('#dsalva form').addEventListener('submit', confirma);
 addEventListener('storage', ev => { if (ev.key === 'joiasSalvas') pinta(); });
-document.addEventListener('paste', ev => { if ($('#dsalva').open) return; const t = ev.clipboardData.getData('text'); if (cola(t)) ev.preventDefault(); else if (/\n/.test(t)) { ev.preventDefault(); naoColou(); } });
+document.addEventListener('paste', ev => { if ($('#dsalva').open) return; const t = ev.clipboardData.getData('text'); if (colaLista(t) || cola(t)) ev.preventDefault(); else if (/\n/.test(t)) { ev.preventDefault(); naoColou(); } });
 document.addEventListener('focusin', ev => { if (ev.target.dataset?.e) ev.target.select(); });
 document.addEventListener('focusout', ev => { if (ev.target.dataset?.e && ev.target.value === '') ev.target.value = 0; });
 $('main').addEventListener('mouseover', ev => { const r = ev.target.closest('[data-r]')?.dataset.r || null; if (r !== S.realce) { S.realce = r; desenha(); } });
@@ -479,4 +497,7 @@ cv.addEventListener('pointerleave', () => { sobre = null; dica(null); desenha();
 cv.addEventListener('wheel', ev => { ev.preventDefault(); cancelAnimationFrame(anima); zoom(ev.clientX, ev.clientY, Math.exp(-ev.deltaY * .0014)); }, { passive: false });
 $('#geral').onclick = () => foca(null);
 function mede() { L = innerWidth; A = innerHeight; const d = devicePixelRatio || 1; cv.width = L * d; cv.height = A * d; cv.style.width = L + 'px'; cv.style.height = A + 'px'; desenha(); }
+// inside the installed program: version number and update notice
+const casa = window.chrome?.webview;
+if (casa) { casa.addEventListener('message', ({ data: m }) => { $('#versao').textContent = m.version; if (m.ready) { $('#nova span').textContent = `Version ${m.ready} is ready.`; $('#nova').hidden = false; } }); casa.postMessage('ready'); }
 addEventListener('resize', mede); usaJogo(guardado.jogo === 1 ? 1 : 2); aplica(location.hash.slice(1)); mede(); V = vista(S.soq); muda();
