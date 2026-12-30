@@ -54,11 +54,16 @@ The code is in `fonte/`: `app.js` (page), `busca.js` (search worker), `motor.js`
 
 - Trees: Grinding Gear Games and [Path of Building Community](https://github.com/PathOfBuildingCommunity) (MIT)
 - PoE 2 effects: [Timeless Atlas](https://github.com/Ehco/timeless-atlas) by Ehco (MIT)
-- PoE 1 game tables: [timeless-jewels](https://github.com/Vilsol/timeless-jewels) by Vilsol
+- PoE 1 game tables: [timeless-jewels](https://github.com/Vilsol/timeless-jewels) by Vilsol (GPL-3.0)
 - Abyss jewel paths: Parazeya, [poeqol.com](https://poeqol.com) (MIT)
 - Icon names and Abyss jewel icons: [poedb](https://poedb.tw) and [poe2db](https://poe2db.tw)
-- Formula: published by FrZRyZe and the community
+- Formula: published by [FrZRyZe](https://github.com/FrZRyZe/poe2-timeless-jewels) and the community, on the TinyMT generator by Mutsuo Saito and Makoto Matsumoto. The code here is our own
+- Installed program: Microsoft Edge WebView2 (BSD), Inno Setup
 
-The licenses are in `fonte/licencas.txt` and in the About window.
+## License
 
-Unofficial fan tool, not affiliated with or endorsed by Grinding Gear Games. Game names, texts and images belong to Grinding Gear Games.
+The code is under the [GNU GPL, version 3](LICENSE). The licenses of the other projects are in `fonte/licencas.txt` and in the About window.
+
+**The GPL does not cover the game images, icons, names and texts in this repository.** They belong to Grinding Gear Games and no rights to them are granted here. This tool is free, with no ads.
+
+This product isn't affiliated with or endorsed by Grinding Gear Games in any way.

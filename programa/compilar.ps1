@@ -12,7 +12,7 @@ $o = "$Saida\origem"; if (Test-Path "$o\programa") { Remove-Item "$o\programa" -
 python -X utf8 "$raiz\fonte\montar.py" "$o\programa\app\Timeless Jewels.html"; if ($LASTEXITCODE) { throw 'montar.py' }
 Copy-Item "$raiz\programa\icone.ico" $o; $p = "$o\programa"
 Copy-Item "$cache\lib\net462\Microsoft.Web.WebView2.Core.dll", "$cache\lib\net462\Microsoft.Web.WebView2.WinForms.dll", "$cache\runtimes\win-x64\native\WebView2Loader.dll" $p
-Copy-Item "$raiz\fonte\licencas.txt" "$p\licenses.txt"; Copy-Item "$cache\LICENSE.txt" "$p\license-webview2.txt"
+Copy-Item "$raiz\fonte\licencas.txt" "$p\licenses.txt"; Copy-Item "$raiz\LICENSE" "$p\license.txt"; Copy-Item "$cache\LICENSE.txt" "$p\license-webview2.txt"
 $v = "$o\versao.cs"; [IO.File]::WriteAllText($v, "[assembly: System.Reflection.AssemblyVersion(`"$Versao.0`")]`n[assembly: System.Reflection.AssemblyFileVersion(`"$Versao.0`")]`n[assembly: System.Reflection.AssemblyInformationalVersion(`"$Versao`")]`n[assembly: System.Reflection.AssemblyTitle(`"Timeless Jewels`")]`n[assembly: System.Reflection.AssemblyProduct(`"Timeless Jewels`")]`n")
 $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $arg = '/nologo', '/target:winexe', '/platform:x64', '/optimize+', "/out:$p\Timeless Jewels.exe", "/win32icon:$o\icone.ico", "/win32manifest:$PSScriptRoot\programa.manifest", '/r:System.Web.Extensions.dll', "/r:$p\Microsoft.Web.WebView2.Core.dll", "/r:$p\Microsoft.Web.WebView2.WinForms.dll"

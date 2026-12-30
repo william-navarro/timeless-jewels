@@ -1,3 +1,23 @@
+Timeless Jewels
+
+Copyright (C) 2026 william-navarro
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, version 3. It is distributed WITHOUT ANY WARRANTY. Full text:
+https://www.gnu.org/licenses/gpl-3.0.html
+Source code: https://github.com/william-navarro/timeless-jewels
+
+Not covered by the GPL: game images, icons, names and texts. They belong to
+Grinding Gear Games and no rights to them are granted here.
+This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
+
+PoE 1 game tables: timeless-jewels by Vilsol (GNU GPL version 3),
+https://github.com/Vilsol/timeless-jewels
+
+The parts below come from other projects, each under its own license.
+
+
 Timeless Atlas
 MIT License
 
